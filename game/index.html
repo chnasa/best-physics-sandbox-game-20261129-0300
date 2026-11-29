@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fdf3d8; font-family: system-ui, -apple-system, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { background: #14213d; color: #fff; padding: 6px 10px; display: flex; flex-direction: column; gap: 6px; flex: none; }
+  .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .brand { font-weight: 900; letter-spacing: 1px; font-size: 17px; margin-right: 6px; white-space: nowrap; }
+  .brand span { color: #ffd23f; }
+  .group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #9fb3d1; margin-left: 6px; white-space: nowrap; }
+  button, select, input[type="range"] { font: inherit; }
+  button { background: #2b3a5c; color: #fff; border: 1px solid #46587e; border-radius: 6px; padding: 5px 9px; font-size: 13px; cursor: pointer; }
+  button:hover { background: #3a4d75; }
+  button.active { background: #ffd23f; color: #14213d; border-color: #ffd23f; font-weight: 700; }
+  button.warn { background: #7a2e3a; border-color: #a34a5a; }
+  button.warn:hover { background: #93394a; }
+  button.drive { font-size: 15px; padding: 4px 12px; }
+  select { background: #2b3a5c; color: #fff; border: 1px solid #46587e; border-radius: 6px; padding: 4px 6px; font-size: 13px; }
+  input[type="range"] { width: 90px; accent-color: #ffd23f; }
+  .gravity-value { font-size: 13px; color: #ffd23f; min-width: 34px; }
+  main { flex: 1; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  footer { background: #14213d; color: #dfe6ee; font-size: 13px; padding: 5px 12px; display: flex; justify-content: space-between; gap: 12px; flex: none; }
+  footer .hint { color: #9fb3d1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div class="brand">TUMBLE<span>WORKS</span></div>
+    <span class="group-label">Build</span>
+    <button data-tool="grab" title="Drag parts around (1)">✋ Grab</button>
+    <button data-tool="ball" title="Drop a ball (2)">🔴 Ball</button>
+    <button data-tool="bouncy" title="Drop a bouncy ball (3)">🏀 Bouncy</button>
+    <button data-tool="box" title="Drop a box (4)">📦 Box</button>
+    <button data-tool="plank" title="Drag to draw a plank (5)">📏 Plank</button>
+    <button data-tool="crate" title="Drop a heavy steel crate (6)">🧱 Crate</button>
+    <button data-tool="ice" title="Drop a slippery ice block (7)">🧊 Ice</button>
+    <button data-tool="wheel" title="Drop a grippy wheel (8)">🛞 Wheel</button>
+    <button data-tool="balloon" title="Drop a balloon — it floats (9)">🎈 Balloon</button>
+  </div>
+  <div class="row">
+    <span class="group-label">Link</span>
+    <button data-tool="spring" title="Click two bodies to spring them together (0)">🌀 Spring</button>
+    <button data-tool="rope" title="Click two bodies to rope them together">🪢 Rope</button>
+    <button data-tool="pin" title="Click a body to pin it in place">📌 Pin</button>
+    <button data-tool="bomb" title="Click anywhere to detonate">💥 Bomb</button>
+    <button data-tool="delete" title="Click a body to remove it">🗑 Delete</button>
+    <span class="group-label">Scenes</span>
+    <button data-preset="tower">Tower</button>
+    <button data-preset="bridge">Bridge</button>
+    <button data-preset="domino">Domino Run</button>
+    <button data-preset="pendulum">Wrecking Ball</button>
+    <button data-preset="car">Car + Ramp</button>
+    <button data-preset="pyramid">Pyramid</button>
+    <button data-preset="orbit">Orbit</button>
+    <span class="group-label">Gravity</span>
+    <select id="gravityMode" title="Gravity direction">
+      <option value="down">Down</option>
+      <option value="up">Up</option>
+      <option value="zero">Zero-G</option>
+      <option value="orbit">Orbit</option>
+    </select>
+    <input id="gravityScale" type="range" min="0" max="2" step="0.1" value="1" title="Gravity strength">
+    <span class="gravity-value" id="gravityValue">1.0×</span>
+    <button id="driveLeft" class="drive" title="Drive the car left (←)">◀</button>
+    <button id="driveRight" class="drive" title="Drive the car right (→)">▶</button>
+    <button id="pauseBtn" title="Pause / resume (Space)">⏸ Pause</button>
+    <button id="clearBtn" class="warn" title="Remove all parts (C)">Clear</button>
+    <button id="soundBtn" title="Mute / unmute (M)">🔊 Sound on</button>
+  </div>
+</header>
+<main>
+  <canvas id="game" aria-label="Tumbleworks physics sandbox: build with the toolbar, drag parts with the mouse, blow things up with the bomb"></canvas>
+</main>
+<footer>
+  <span id="stats">Parts 0 · Mayhem 0 · Toppled 0 · Best 0 · 60 fps</span>
+  <span class="hint">Drag parts · Space pause · G gravity · C clear · ← → drive</span>
+</footer>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
